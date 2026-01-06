@@ -1,13 +1,13 @@
 //
-//  BlokitUITests.swift
-//  BlokitUITests
+//  BlokrUITests.swift
+//  BlokrUITests
 //
 //  Created by Ashley Davison on 06/01/2026.
 //
 
 import XCTest
 
-final class BlokitUITests: XCTestCase {
+final class BlokrUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

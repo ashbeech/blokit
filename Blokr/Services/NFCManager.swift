@@ -32,7 +32,7 @@ class NFCManager: NSObject, ObservableObject {
             invalidateAfterFirstRead: true
         )
         
-        session?.alertMessage = "Hold your phone near the Blokit tag"
+        session?.alertMessage = "Hold your phone near the Blokr tag"
         session?.begin()
         isScanning = true
     }

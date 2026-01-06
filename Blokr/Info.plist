@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>Blokit</string>
+    <string>Blokr</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -57,7 +57,7 @@
     
     <!-- NFC Permission -->
     <key>NFCReaderUsageDescription</key>
-    <string>Blokit uses NFC to activate and deactivate focus modes when you tap your phone to a physical tag.</string>
+    <string>Blokr uses NFC to activate and deactivate focus modes when you tap your phone to a physical tag.</string>
     
     <!-- NFC Tag Types -->
     <key>com.apple.developer.nfc.readersession.formats</key>

@@ -1,4 +1,4 @@
-# Blokit App - Open Source, Anti-digi-distraction App
+# Blokr App - Open Source, Anti-digi-distraction App
 
 Create physical distance between you and your infinite scroll distraction, via this app and an NFC tag.
 
@@ -64,12 +64,12 @@ Buy from these UK suppliers:
 
 ### 1. Xcode Configuration
 
-1. Open `BlokitApp.xcodeproj` in Xcode
+1. Open `BlokrApp.xcodeproj` in Xcode
 2. Update Team & Bundle ID:
    - Select project in Navigator
    - Under "Signing & Capabilities"
    - Choose your Team
-   - Change Bundle Identifier to something unique (e.g., `com.yourname.blokitapp`)
+   - Change Bundle Identifier to something unique (e.g., `com.yourname.blokrapp`)
 
 ### 2. Add Required Capabilities
 
@@ -110,8 +110,8 @@ You'll need to:
 1. Open Shortcuts app on iPhone
 2. Create new Automation > NFC
 3. Scan your blank NFC tag
-4. Add action: "Open App" → Select "Blokit"
-5. Name it (e.g., "Blokit Lock")
+4. Add action: "Open App" → Select "Blokr"
+5. Name it (e.g., "Blokr Lock")
 6. Repeat for unlock tag
 
 ## TestFlight Distribution
@@ -145,7 +145,7 @@ You'll need to:
 4. **Install on devices:**
    - Both download TestFlight app from App Store
    - Accept invitation email
-   - Install Blokit app from TestFlight
+   - Install Blokr app from TestFlight
 
 **Note:** You need an active Apple Developer Program membership (£99/year) to use TestFlight.
 
@@ -162,30 +162,30 @@ If you both have Macs and Xcode installed:
 ## Project Structure
 
 ```
-BlokitApp/
-├── BlokitApp/
-│   ├── BlokitAppApp.swift              # App entry point
+BlokrApp/
+├── BlokrApp/
+│   ├── BlokrAppApp.swift              # App entry point
 │   ├── Models/
-│   │   ├── BlokitMode.swift            # Data model for modes
+│   │   ├── BlokrMode.swift            # Data model for modes
 │   │   └── FocusSession.swift         # Timer/session tracking
 │   ├── ViewModels/
-│   │   ├── BlokitViewModel.swift       # Main business logic
+│   │   ├── BlokrViewModel.swift       # Main business logic
 │   │   └── ModeEditorViewModel.swift  # Mode creation/editing
 │   ├── Views/
 │   │   ├── MainView.swift             # Home screen
 │   │   ├── ModeSelectionView.swift    # Choose mode
 │   │   ├── ModeEditorView.swift       # Create/edit modes
-│   │   ├── ActiveSessionView.swift    # While blokited
+│   │   ├── ActiveSessionView.swift    # While blokred
 │   │   ├── AppSelectionView.swift     # Pick apps to block
 │   │   └── Components/
-│   │       ├── BlokitButton.swift      # Main action button
+│   │       ├── BlokrButton.swift      # Main action button
 │   │       └── ModeCard.swift         # Mode display card
 │   ├── Services/
 │   │   ├── ScreenTimeManager.swift    # Screen Time API wrapper
 │   │   ├── NFCManager.swift           # NFC tag reading
 │   │   └── StorageManager.swift       # UserDefaults persistence
 │   └── Info.plist
-├── BlokitApp.xcodeproj
+├── BlokrApp.xcodeproj
 └── README.md
 ```
 
@@ -208,14 +208,14 @@ BlokitApp/
 ### Activating without NFC
 
 1. Select a mode
-2. Long-press the Blokit button (3 seconds)
+2. Long-press the Blokr button (3 seconds)
 3. Apps are blocked
 4. Timer starts
 
 ### Deactivating
 
 1. Tap phone to unlock NFC tag
-2. Or use "Unblokit" button in app
+2. Or use "Unblokr" button in app
 
 ## 3D Printing the Case
 

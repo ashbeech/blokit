@@ -12,50 +12,50 @@
 			containerPortal = 5EB0BBFD2F0D593C003DC0AE /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5EB0BC042F0D593C003DC0AE;
-			remoteInfo = Blokit;
+			remoteInfo = Blokr;
 		};
 		5EB0BC1D2F0D593E003DC0AE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5EB0BBFD2F0D593C003DC0AE /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5EB0BC042F0D593C003DC0AE;
-			remoteInfo = Blokit;
+			remoteInfo = Blokr;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		5EB0BC052F0D593C003DC0AE /* Blokit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Blokit.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5EB0BC122F0D593E003DC0AE /* BlokitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlokitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		5EB0BC1C2F0D593E003DC0AE /* BlokitUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlokitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5EB0BC052F0D593C003DC0AE /* Blokr.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Blokr.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5EB0BC122F0D593E003DC0AE /* BlokrTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlokrTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5EB0BC1C2F0D593E003DC0AE /* BlokrUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BlokrUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5EB0BC662F0D633E003DC0AE /* Exceptions for "Blokit" folder in "Blokit" target */ = {
+		5EB0BC662F0D633E003DC0AE /* Exceptions for "Blokr" folder in "Blokr" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 5EB0BC042F0D593C003DC0AE /* Blokit */;
+			target = 5EB0BC042F0D593C003DC0AE /* Blokr */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5EB0BC072F0D593C003DC0AE /* Blokit */ = {
+		5EB0BC072F0D593C003DC0AE /* Blokr */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				5EB0BC662F0D633E003DC0AE /* Exceptions for "Blokit" folder in "Blokit" target */,
+				5EB0BC662F0D633E003DC0AE /* Exceptions for "Blokr" folder in "Blokr" target */,
 			);
-			path = Blokit;
+			path = Blokr;
 			sourceTree = "<group>";
 		};
-		5EB0BC152F0D593E003DC0AE /* BlokitTests */ = {
+		5EB0BC152F0D593E003DC0AE /* BlokrTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BlokitTests;
+			path = BlokrTests;
 			sourceTree = "<group>";
 		};
-		5EB0BC1F2F0D593E003DC0AE /* BlokitUITests */ = {
+		5EB0BC1F2F0D593E003DC0AE /* BlokrUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BlokitUITests;
+			path = BlokrUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -88,9 +88,9 @@
 		5EB0BBFC2F0D593C003DC0AE = {
 			isa = PBXGroup;
 			children = (
-				5EB0BC072F0D593C003DC0AE /* Blokit */,
-				5EB0BC152F0D593E003DC0AE /* BlokitTests */,
-				5EB0BC1F2F0D593E003DC0AE /* BlokitUITests */,
+				5EB0BC072F0D593C003DC0AE /* Blokr */,
+				5EB0BC152F0D593E003DC0AE /* BlokrTests */,
+				5EB0BC1F2F0D593E003DC0AE /* BlokrUITests */,
 				5EB0BC062F0D593C003DC0AE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -98,9 +98,9 @@
 		5EB0BC062F0D593C003DC0AE /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5EB0BC052F0D593C003DC0AE /* Blokit.app */,
-				5EB0BC122F0D593E003DC0AE /* BlokitTests.xctest */,
-				5EB0BC1C2F0D593E003DC0AE /* BlokitUITests.xctest */,
+				5EB0BC052F0D593C003DC0AE /* Blokr.app */,
+				5EB0BC122F0D593E003DC0AE /* BlokrTests.xctest */,
+				5EB0BC1C2F0D593E003DC0AE /* BlokrUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,9 +108,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5EB0BC042F0D593C003DC0AE /* Blokit */ = {
+		5EB0BC042F0D593C003DC0AE /* Blokr */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5EB0BC262F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "Blokit" */;
+			buildConfigurationList = 5EB0BC262F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "Blokr" */;
 			buildPhases = (
 				5EB0BC012F0D593C003DC0AE /* Sources */,
 				5EB0BC022F0D593C003DC0AE /* Frameworks */,
@@ -121,18 +121,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5EB0BC072F0D593C003DC0AE /* Blokit */,
+				5EB0BC072F0D593C003DC0AE /* Blokr */,
 			);
-			name = Blokit;
+			name = Blokr;
 			packageProductDependencies = (
 			);
-			productName = Blokit;
-			productReference = 5EB0BC052F0D593C003DC0AE /* Blokit.app */;
+			productName = Blokr;
+			productReference = 5EB0BC052F0D593C003DC0AE /* Blokr.app */;
 			productType = "com.apple.product-type.application";
 		};
-		5EB0BC112F0D593E003DC0AE /* BlokitTests */ = {
+		5EB0BC112F0D593E003DC0AE /* BlokrTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5EB0BC292F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokitTests" */;
+			buildConfigurationList = 5EB0BC292F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokrTests" */;
 			buildPhases = (
 				5EB0BC0E2F0D593E003DC0AE /* Sources */,
 				5EB0BC0F2F0D593E003DC0AE /* Frameworks */,
@@ -144,18 +144,18 @@
 				5EB0BC142F0D593E003DC0AE /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				5EB0BC152F0D593E003DC0AE /* BlokitTests */,
+				5EB0BC152F0D593E003DC0AE /* BlokrTests */,
 			);
-			name = BlokitTests;
+			name = BlokrTests;
 			packageProductDependencies = (
 			);
-			productName = BlokitTests;
-			productReference = 5EB0BC122F0D593E003DC0AE /* BlokitTests.xctest */;
+			productName = BlokrTests;
+			productReference = 5EB0BC122F0D593E003DC0AE /* BlokrTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		5EB0BC1B2F0D593E003DC0AE /* BlokitUITests */ = {
+		5EB0BC1B2F0D593E003DC0AE /* BlokrUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5EB0BC2C2F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokitUITests" */;
+			buildConfigurationList = 5EB0BC2C2F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokrUITests" */;
 			buildPhases = (
 				5EB0BC182F0D593E003DC0AE /* Sources */,
 				5EB0BC192F0D593E003DC0AE /* Frameworks */,
@@ -167,13 +167,13 @@
 				5EB0BC1E2F0D593E003DC0AE /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				5EB0BC1F2F0D593E003DC0AE /* BlokitUITests */,
+				5EB0BC1F2F0D593E003DC0AE /* BlokrUITests */,
 			);
-			name = BlokitUITests;
+			name = BlokrUITests;
 			packageProductDependencies = (
 			);
-			productName = BlokitUITests;
-			productReference = 5EB0BC1C2F0D593E003DC0AE /* BlokitUITests.xctest */;
+			productName = BlokrUITests;
+			productReference = 5EB0BC1C2F0D593E003DC0AE /* BlokrUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -199,7 +199,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5EB0BC002F0D593C003DC0AE /* Build configuration list for PBXProject "Blokit" */;
+			buildConfigurationList = 5EB0BC002F0D593C003DC0AE /* Build configuration list for PBXProject "Blokr" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -213,9 +213,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5EB0BC042F0D593C003DC0AE /* Blokit */,
-				5EB0BC112F0D593E003DC0AE /* BlokitTests */,
-				5EB0BC1B2F0D593E003DC0AE /* BlokitUITests */,
+				5EB0BC042F0D593C003DC0AE /* Blokr */,
+				5EB0BC112F0D593E003DC0AE /* BlokrTests */,
+				5EB0BC1B2F0D593E003DC0AE /* BlokrUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -271,12 +271,12 @@
 /* Begin PBXTargetDependency section */
 		5EB0BC142F0D593E003DC0AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5EB0BC042F0D593C003DC0AE /* Blokit */;
+			target = 5EB0BC042F0D593C003DC0AE /* Blokr */;
 			targetProxy = 5EB0BC132F0D593E003DC0AE /* PBXContainerItemProxy */;
 		};
 		5EB0BC1E2F0D593E003DC0AE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 5EB0BC042F0D593C003DC0AE /* Blokit */;
+			target = 5EB0BC042F0D593C003DC0AE /* Blokr */;
 			targetProxy = 5EB0BC1D2F0D593E003DC0AE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -414,7 +414,7 @@
 				DEVELOPMENT_TEAM = 653BNKDSZS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Blokit;
+				INFOPLIST_KEY_CFBundleDisplayName = Blokr;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -446,7 +446,7 @@
 				DEVELOPMENT_TEAM = 653BNKDSZS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Blokit;
+				INFOPLIST_KEY_CFBundleDisplayName = Blokr;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -477,12 +477,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokit.BlokitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokr.BlokrTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blokit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blokit";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blokr.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blokr";
 			};
 			name = Debug;
 		};
@@ -496,12 +496,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokit.BlokitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokr.BlokrTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blokit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blokit";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blokr.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blokr";
 			};
 			name = Release;
 		};
@@ -513,12 +513,12 @@
 				DEVELOPMENT_TEAM = J5V4NZ3334;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokit.BlokitUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokr.BlokrUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Blokit;
+				TEST_TARGET_NAME = Blokr;
 			};
 			name = Debug;
 		};
@@ -530,19 +530,19 @@
 				DEVELOPMENT_TEAM = J5V4NZ3334;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokit.BlokitUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thisisbullish.blokr.BlokrUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Blokit;
+				TEST_TARGET_NAME = Blokr;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5EB0BC002F0D593C003DC0AE /* Build configuration list for PBXProject "Blokit" */ = {
+		5EB0BC002F0D593C003DC0AE /* Build configuration list for PBXProject "Blokr" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5EB0BC242F0D593E003DC0AE /* Debug */,
@@ -551,7 +551,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5EB0BC262F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "Blokit" */ = {
+		5EB0BC262F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "Blokr" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5EB0BC272F0D593E003DC0AE /* Debug */,
@@ -560,7 +560,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5EB0BC292F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokitTests" */ = {
+		5EB0BC292F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokrTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5EB0BC2A2F0D593E003DC0AE /* Debug */,
@@ -569,7 +569,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5EB0BC2C2F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokitUITests" */ = {
+		5EB0BC2C2F0D593E003DC0AE /* Build configuration list for PBXNativeTarget "BlokrUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5EB0BC2D2F0D593E003DC0AE /* Debug */,

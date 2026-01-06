@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct BlokitButton: View {
+struct BlokrButton: View {
     let title: String
     let icon: String
     var color: Color = .blue
@@ -38,7 +38,7 @@ struct BlokitButton: View {
 
 #Preview {
     VStack(spacing: 20) {
-        BlokitButton(
+        BlokrButton(
             title: "Start Focus",
             icon: "play.fill",
             color: .blue
@@ -46,7 +46,7 @@ struct BlokitButton: View {
             print("Tapped")
         }
         
-        BlokitButton(
+        BlokrButton(
             title: "Tap Blok",
             icon: "antenna.radiowaves.left.and.right",
             color: .purple
@@ -54,8 +54,8 @@ struct BlokitButton: View {
             print("Tapped")
         }
         
-        BlokitButton(
-            title: "Unblokit",
+        BlokrButton(
+            title: "Unblokr",
             icon: "lock.open.fill",
             color: .white.opacity(0.2),
             textColor: .white

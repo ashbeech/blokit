@@ -1,13 +1,13 @@
 //
-//  BlokitUITestsLaunchTests.swift
-//  BlokitUITests
+//  BlokrUITestsLaunchTests.swift
+//  BlokrUITests
 //
 //  Created by Ashley Davison on 06/01/2026.
 //
 
 import XCTest
 
-final class BlokitUITestsLaunchTests: XCTestCase {
+final class BlokrUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

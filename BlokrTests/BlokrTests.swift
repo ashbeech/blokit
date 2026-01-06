@@ -1,14 +1,14 @@
 //
-//  BlokitTests.swift
-//  BlokitTests
+//  BlokrTests.swift
+//  BlokrTests
 //
 //  Created by Ashley Davison on 06/01/2026.
 //
 
 import Testing
-@testable import Blokit
+@testable import Blokr
 
-struct BlokitTests {
+struct BlokrTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

@@ -3,7 +3,7 @@ import FamilyControls
 import SwiftUI
 
 @MainActor
-class BlokitViewModel: ObservableObject {
+class BlokrViewModel: ObservableObject {
     // MARK: - Published Properties
     
     @Published var isLocked = false

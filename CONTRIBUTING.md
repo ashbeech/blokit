@@ -1,6 +1,6 @@
-# Contributing to Blockit App
+# Contributing to Blokr App
 
-Thank you for considering contributing to Blockit App! This is an open-source digital wellbeing tool, and we welcome contributions from the community.
+Thank you for considering contributing to Blokr App! This is an open-source digital wellbeing tool, and we welcome contributions from the community.
 
 ## How to Contribute
 
@@ -29,8 +29,8 @@ We love new ideas! Please create an issue with:
 1. **Fork the Repository**
 
    ```bash
-   git clone https://github.com/yourusername/blokit-app.git
-   cd blokit-app
+   git clone https://github.com/yourusername/blokr-app.git
+   cd blokr-app
    ```
 
 2. **Create a Branch**
@@ -147,7 +147,7 @@ Want to work on something? Comment on the issue or create a new one!
 ## Project Structure
 
 ```
-BlockitApp/
+BlokrApp/
 ├── Models/           # Data structures
 ├── ViewModels/       # Business logic
 ├── Views/           # SwiftUI views
@@ -186,4 +186,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ---
 
-Thank you for helping make Blockit App better! 🎉
+Thank you for helping make Blokr App better! 🎉
