@@ -39,10 +39,27 @@ class ScreenTimeManager: ObservableObject {
             try await authCenter.requestAuthorization(for: .individual)
             isAuthorized = true
             authorizationError = nil
-        } catch {
+        } catch let error as NSError {
             isAuthorized = false
             authorizationError = error
+            
+            // Provide more helpful error context for common issues
+            if error.domain == "FamilyControls.AuthorizationCenter.AuthorizationError" ||
+               error.localizedDescription.contains("helper application") {
+                throw AuthorizationError.entitlementNotProvisioned
+            }
             throw error
+        }
+    }
+    
+    enum AuthorizationError: LocalizedError {
+        case entitlementNotProvisioned
+        
+        var errorDescription: String? {
+            switch self {
+            case .entitlementNotProvisioned:
+                return "Family Controls entitlement pending Apple approval. The app cannot access Screen Time APIs until Apple provisions your entitlement. Check your request status at developer.apple.com."
+            }
         }
     }
     
