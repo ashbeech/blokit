@@ -84,35 +84,34 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
     }
     
     nonisolated func readerSession(_ session: NFCNDEFReaderSession, didDetect tags: [NFCNDEFTag]) {
-        guard let tag = tags.first else { return }
+        guard let tag = tags.first else { 
+            session.invalidate(errorMessage: "No tag found")
+            return 
+        }
         
         session.connect(to: tag) { error in
             if let error = error {
                 Task { @MainActor in
                     self.errorMessage = "Connection error: \(error.localizedDescription)"
                 }
-                session.invalidate()
+                session.invalidate(errorMessage: "Connection failed")
                 return
             }
             
             tag.readNDEF { message, error in
-                if let error = error {
-                    Task { @MainActor in
-                        self.errorMessage = "Read error: \(error.localizedDescription)"
-                    }
-                    session.invalidate()
-                    return
-                }
-                
+                // Note: error is expected for blank/unformatted tags
                 Task { @MainActor in
-                    if let message = message {
+                    if let message = message, !message.records.isEmpty {
                         self.processNDEFMessage(message, session: session)
                     } else {
-                        // Blank tag - generate unique ID using timestamp
-                        let tagId = "blank_tag_\(UUID().uuidString)"
+                        // Blank tag or read error - still valid for toggling
+                        let tagId = "blokr_tag_\(UUID().uuidString)"
                         self.lastScannedTag = tagId
+                        print("✅ NFC: Blank tag detected, calling completion handler")
                         self.completionHandler?(tagId)
-                        session.alertMessage = "Tag detected! ✓"
+                        self.isScanning = false
+                        session.alertMessage = "Blokr activated! ✓"
+                        session.invalidate()
                     }
                 }
             }
@@ -122,7 +121,7 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
     private func processNDEFMessage(_ message: NFCNDEFMessage, session: NFCNDEFReaderSession) {
         guard let record = message.records.first else {
             errorMessage = "No records found on tag"
-            session.invalidate()
+            session.invalidate(errorMessage: "Empty tag")
             return
         }
         
@@ -136,10 +135,13 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
             payload = record.payload.map { String(format: "%02x", $0) }.joined()
         }
         
-        lastScannedTag = payload.isEmpty ? "blank_tag_\(Date().timeIntervalSince1970)" : payload
-        completionHandler?(lastScannedTag!)
+        lastScannedTag = payload.isEmpty ? "blokr_tag_\(Date().timeIntervalSince1970)" : payload
         
-        session.alertMessage = "Tag detected! ✓"
+        print("✅ NFC: Tag with data detected: \(lastScannedTag ?? "nil"), calling completion handler")
+        completionHandler?(lastScannedTag!)
+        isScanning = false
+        
+        session.alertMessage = "Blokr activated! ✓"
         session.invalidate()
     }
 }

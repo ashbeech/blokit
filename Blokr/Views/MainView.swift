@@ -108,9 +108,22 @@ struct HomeView: View {
                         .font(.caption)
                         .foregroundColor(.white.opacity(0.6))
                 } else {
-                    Text("\(viewModel.appSelection.applicationTokens.count) apps selected")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.6))
+                    let appCount = viewModel.appSelection.applicationTokens.count
+                    let categoryCount = viewModel.appSelection.categoryTokens.count
+                    
+                    if categoryCount > 0 && appCount > 0 {
+                        Text("\(appCount) apps + \(categoryCount) categories selected")
+                            .font(.caption)
+                            .foregroundColor(.white.opacity(0.6))
+                    } else if categoryCount > 0 {
+                        Text("\(categoryCount) \(categoryCount == 1 ? "category" : "categories") selected")
+                            .font(.caption)
+                            .foregroundColor(.white.opacity(0.6))
+                    } else {
+                        Text("\(appCount) \(appCount == 1 ? "app" : "apps") selected")
+                            .font(.caption)
+                            .foregroundColor(.white.opacity(0.6))
+                    }
                 }
             }
             
@@ -163,15 +176,32 @@ struct LockedView: View {
             
             Spacer()
             
-            // NFC instruction (no button - must use physical tag)
-            VStack(spacing: 16) {
-                Image(systemName: "antenna.radiowaves.left.and.right")
-                    .font(.system(size: 30))
-                    .foregroundColor(.white.opacity(0.5))
-                
-                Text("Tap bloking tag")
-                    .font(.subheadline)
-                    .foregroundColor(.white.opacity(0.5))
+            // NFC unlock button
+            Button {
+                viewModel.scanNFCTag()
+            } label: {
+                VStack(spacing: 16) {
+                    Image(systemName: "antenna.radiowaves.left.and.right")
+                        .font(.system(size: 40))
+                        .foregroundColor(.white.opacity(0.8))
+                    
+                    Text("Tap to Unblok")
+                        .font(.headline)
+                        .foregroundColor(.white.opacity(0.8))
+                    
+                    Text("Place phone to tag")
+                        .font(.caption)
+                        .foregroundColor(.white.opacity(0.5))
+                }
+                .frame(width: 180, height: 180)
+                .background(
+                    Circle()
+                        .fill(Color.white.opacity(0.1))
+                        .overlay(
+                            Circle()
+                                .stroke(Color.white.opacity(0.3), lineWidth: 1)
+                        )
+                )
             }
             .padding(.bottom, 60)
         }

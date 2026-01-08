@@ -112,11 +112,18 @@ class BlokrViewModel: ObservableObject {
     // MARK: - NFC Handling
     
     func scanNFCTag() {
-        nfcManager.scanTag { [weak self] _ in
-            guard let self = self else { return }
+        print("🔵 NFC: Starting scan...")
+        nfcManager.scanTag { [weak self] tagId in
+            guard let self = self else { 
+                print("❌ NFC: Self is nil in callback")
+                return 
+            }
             
+            print("🔵 NFC: Tag scanned with ID: \(tagId), toggling...")
             Task { @MainActor in
+                print("🔵 NFC: Calling toggle(), isLocked = \(self.isLocked)")
                 self.toggle()
+                print("🔵 NFC: After toggle(), isLocked = \(self.isLocked)")
             }
         }
     }
