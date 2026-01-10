@@ -105,12 +105,12 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
                         self.processNDEFMessage(message, session: session)
                     } else {
                         // Blank tag or read error - still valid for toggling
-                        let tagId = "blokr_tag_\(UUID().uuidString)"
+                        let tagId = "grass_tag_\(UUID().uuidString)"
                         self.lastScannedTag = tagId
                         print("✅ NFC: Blank tag detected, calling completion handler")
                         self.completionHandler?(tagId)
                         self.isScanning = false
-                        session.alertMessage = "Blokr activated! ✓"
+                        session.alertMessage = "Grass activated! ✓"
                         session.invalidate()
                     }
                 }
@@ -135,13 +135,13 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
             payload = record.payload.map { String(format: "%02x", $0) }.joined()
         }
         
-        lastScannedTag = payload.isEmpty ? "blokr_tag_\(Date().timeIntervalSince1970)" : payload
+        lastScannedTag = payload.isEmpty ? "grass_tag_\(Date().timeIntervalSince1970)" : payload
         
         print("✅ NFC: Tag with data detected: \(lastScannedTag ?? "nil"), calling completion handler")
         completionHandler?(lastScannedTag!)
         isScanning = false
         
-        session.alertMessage = "Blokr activated! ✓"
+        session.alertMessage = "Grass activated! ✓"
         session.invalidate()
     }
 }

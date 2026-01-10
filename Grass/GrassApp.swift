@@ -2,8 +2,8 @@ import SwiftUI
 import FamilyControls
 
 @main
-struct BlokrAppApp: App {
-    @StateObject private var viewModel = BlokrViewModel()
+struct GrassApp: App {
+    @StateObject private var viewModel = GrassViewModel()
     @State private var authorizationStatus: AuthorizationStatus = .notDetermined
     
     var body: some Scene {

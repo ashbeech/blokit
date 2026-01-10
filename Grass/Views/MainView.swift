@@ -2,7 +2,7 @@ import SwiftUI
 import FamilyControls
 
 struct MainView: View {
-    @EnvironmentObject var viewModel: BlokrViewModel
+    @EnvironmentObject var viewModel: GrassViewModel
     
     var body: some View {
         ZStack {
@@ -29,7 +29,7 @@ struct MainView: View {
 // MARK: - Home View (Unblocked State)
 
 struct HomeView: View {
-    @EnvironmentObject var viewModel: BlokrViewModel
+    @EnvironmentObject var viewModel: GrassViewModel
     @State private var showingAppPicker = false
     
     var body: some View {
@@ -151,7 +151,7 @@ struct HomeView: View {
 // MARK: - Locked View
 
 struct LockedView: View {
-    @EnvironmentObject var viewModel: BlokrViewModel
+    @EnvironmentObject var viewModel: GrassViewModel
     
     var body: some View {
         VStack(spacing: 40) {
@@ -208,9 +208,9 @@ struct LockedView: View {
     }
 }
 
-// Color extension is defined in BrickAppApp.swift
+// Color extension is defined in GrassApp.swift
 
 #Preview {
     MainView()
-        .environmentObject(BlokrViewModel())
+        .environmentObject(GrassViewModel())
 }

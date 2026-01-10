@@ -1,4 +1,4 @@
-# Blokr App - Open Source, Anti-digi-distraction App
+# Grass App
 
 Create physical distance between you and your infinite scroll distraction, via this app and an NFC tag.
 
@@ -64,12 +64,12 @@ Buy from these UK suppliers:
 
 ### 1. Xcode Configuration
 
-1. Open `BlokrApp.xcodeproj` in Xcode
+1. Open `Grass.xcodeproj` in Xcode
 2. Update Team & Bundle ID:
    - Select project in Navigator
    - Under "Signing & Capabilities"
    - Choose your Team
-   - Change Bundle Identifier to something unique (e.g., `com.yourname.blokrapp`)
+   - Change Bundle Identifier to something unique (e.g., `com.yourname.grass`)
 
 ### 2. Add Required Capabilities
 
@@ -110,8 +110,8 @@ You'll need to:
 1. Open Shortcuts app on iPhone
 2. Create new Automation > NFC
 3. Scan your blank NFC tag
-4. Add action: "Open App" → Select "Blokr"
-5. Name it (e.g., "Blokr Lock")
+4. Add action: "Open App" → Select "Grass"
+5. Name it (e.g., "Grass Lock")
 6. Repeat for unlock tag
 
 ## TestFlight Distribution
@@ -145,7 +145,7 @@ You'll need to:
 4. **Install on devices:**
    - Both download TestFlight app from App Store
    - Accept invitation email
-   - Install Blokr app from TestFlight
+   - Install Grass app from TestFlight
 
 **Note:** You need an active Apple Developer Program membership (£99/year) to use TestFlight.
 
@@ -162,30 +162,30 @@ If you both have Macs and Xcode installed:
 ## Project Structure
 
 ```
-BlokrApp/
-├── BlokrApp/
-│   ├── BlokrAppApp.swift              # App entry point
+Grass/
+├── Grass/
+│   ├── GrassApp.swift                # App entry point
 │   ├── Models/
-│   │   ├── BlokrMode.swift            # Data model for modes
-│   │   └── FocusSession.swift         # Timer/session tracking
+│   │   ├── GrassMode.swift           # Data model for modes
+│   │   └── FocusSession.swift        # Timer/session tracking
 │   ├── ViewModels/
-│   │   ├── BlokrViewModel.swift       # Main business logic
-│   │   └── ModeEditorViewModel.swift  # Mode creation/editing
+│   │   ├── GrassViewModel.swift      # Main business logic
+│   │   └── ModeEditorViewModel.swift # Mode creation/editing
 │   ├── Views/
-│   │   ├── MainView.swift             # Home screen
-│   │   ├── ModeSelectionView.swift    # Choose mode
-│   │   ├── ModeEditorView.swift       # Create/edit modes
-│   │   ├── ActiveSessionView.swift    # While blokred
-│   │   ├── AppSelectionView.swift     # Pick apps to block
+│   │   ├── MainView.swift            # Home screen
+│   │   ├── ModeSelectionView.swift   # Choose mode
+│   │   ├── ModeEditorView.swift      # Create/edit modes
+│   │   ├── ActiveSessionView.swift   # While locked
+│   │   ├── AppSelectionView.swift    # Pick apps to block
 │   │   └── Components/
-│   │       ├── BlokrButton.swift      # Main action button
-│   │       └── ModeCard.swift         # Mode display card
+│   │       ├── GrassButton.swift     # Main action button
+│   │       └── ModeCard.swift        # Mode display card
 │   ├── Services/
-│   │   ├── ScreenTimeManager.swift    # Screen Time API wrapper
-│   │   ├── NFCManager.swift           # NFC tag reading
-│   │   └── StorageManager.swift       # UserDefaults persistence
+│   │   ├── ScreenTimeManager.swift   # Screen Time API wrapper
+│   │   ├── NFCManager.swift          # NFC tag reading
+│   │   └── StorageManager.swift      # UserDefaults persistence
 │   └── Info.plist
-├── BlokrApp.xcodeproj
+├── Grass.xcodeproj
 └── README.md
 ```
 
@@ -256,47 +256,13 @@ Tag dimensions (25mm round sticker):
 - Check they've accepted invitation
 - Try removing and re-adding tester
 
-## Open Source
-
-This project is **open source** under the MIT License. We welcome contributions!
-
-**Ways to contribute:**
-
-- 🐛 Report bugs
-- 💡 Suggest features
-- 🔧 Submit pull requests
-- 📖 Improve documentation
-- ⭐ Star the repo!
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+Copyright (c) 2026 Ash Beech. All rights reserved.
 
-Copyright (c) 2026 [Your Name]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This software is proprietary and confidential. Unauthorized copying, modification, distribution, or use of this software, via any medium, is strictly prohibited.
 
 ## Credits
-
-**This is an independent, open-source implementation.** designed and built by Ash Beech
 
 **Built with:**
 
@@ -305,7 +271,4 @@ SOFTWARE.
 - CoreNFC
 - ManagedSettings
 
-**Special Thanks:**
-
-- Apple Developer Community
-- Everyone who contributes to this project
+Designed and built by Ash Beech.

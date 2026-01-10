@@ -7,10 +7,10 @@ class StorageManager: ObservableObject {
     private let defaults = UserDefaults.standard
     
     // Keys
-    private let sessionsKey = "blokr_sessions"
-    private let activeSessionKey = "blokr_active_session"
-    private let appSelectionKey = "blokr_app_selection"
-    private let hasConfiguredKey = "blokr_has_configured"
+    private let sessionsKey = "grass_sessions"
+    private let activeSessionKey = "grass_active_session"
+    private let appSelectionKey = "grass_app_selection"
+    private let hasConfiguredKey = "grass_has_configured"
     
     private init() {}
     
