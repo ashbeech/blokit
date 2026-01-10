@@ -52,7 +52,7 @@ struct AuthorizationView: View {
                     .bold()
                     .foregroundColor(.white)
                 
-                Text("Blokr needs Screen Time permissions to block apps during focus sessions.")
+                Text("Grass™ needs Screen Time permissions to block apps during focus sessions.")
                     .multilineTextAlignment(.center)
                     .foregroundColor(.white.opacity(0.8))
                     .padding(.horizontal, 40)

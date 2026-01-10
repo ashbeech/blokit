@@ -64,14 +64,14 @@ struct HomeView: View {
             }
             .padding(.horizontal, 40)
             
-            // Tap Blok button
+            // Tap block button
             Button {
                 viewModel.scanNFCTag()
             } label: {
                 VStack(spacing: 12) {
                     Image(systemName: "antenna.radiowaves.left.and.right")
                         .font(.system(size: 40))
-                    Text("Tap to Blok")
+                    Text("Engage the Grass™")
                         .font(.title2)
                         .bold()
                 }
@@ -98,7 +98,7 @@ struct HomeView: View {
                     Circle()
                         .fill(Color.green)
                         .frame(width: 10, height: 10)
-                    Text("Currently: Not Bloking")
+                    Text("Currently: Not Touching Grass™")
                         .font(.subheadline)
                         .foregroundColor(.white.opacity(0.8))
                 }
@@ -162,7 +162,7 @@ struct LockedView: View {
                 .font(.system(size: 80))
                 .foregroundColor(.white)
             
-            Text("Bloking")
+            Text("Touching the Grass™")
                 .font(.largeTitle)
                 .bold()
                 .foregroundColor(.white)
@@ -185,11 +185,11 @@ struct LockedView: View {
                         .font(.system(size: 40))
                         .foregroundColor(.white.opacity(0.8))
                     
-                    Text("Tap to Unblok")
+                    Text("Tap to Deactivate the Grass™")
                         .font(.headline)
                         .foregroundColor(.white.opacity(0.8))
                     
-                    Text("Place phone to tag")
+                    Text("Place phone to the Grass™")
                         .font(.caption)
                         .foregroundColor(.white.opacity(0.5))
                 }

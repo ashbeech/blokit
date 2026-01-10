@@ -1,4 +1,4 @@
-# Grass App
+# Grass™ – Touch it.
 
 Create physical distance between you and your infinite scroll distraction, via this app and an NFC tag.
 
@@ -208,7 +208,7 @@ Grass/
 ### Activating without NFC
 
 1. Select a mode
-2. Long-press the Blokr button (3 seconds)
+2. Long-press the deactivate button (3 seconds)
 3. Apps are blocked
 4. Timer starts
 

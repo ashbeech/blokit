@@ -39,7 +39,7 @@ struct GrassButton: View {
 #Preview {
     VStack(spacing: 20) {
         GrassButton(
-            title: "Start Focus",
+            title: "Engage the Grass™",
             icon: "play.fill",
             color: .blue
         ) {
@@ -47,7 +47,7 @@ struct GrassButton: View {
         }
         
         GrassButton(
-            title: "Tap Blok",
+            title: "Touch the Grass™",
             icon: "antenna.radiowaves.left.and.right",
             color: .purple
         ) {
@@ -55,7 +55,7 @@ struct GrassButton: View {
         }
         
         GrassButton(
-            title: "Unblokr",
+            title: "Deactivate Grass™",
             icon: "lock.open.fill",
             color: .white.opacity(0.2),
             textColor: .white

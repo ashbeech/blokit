@@ -32,7 +32,7 @@ class NFCManager: NSObject, ObservableObject {
             invalidateAfterFirstRead: true
         )
         
-        session?.alertMessage = "Hold your phone near the Blokr tag"
+        session?.alertMessage = "Hold your phone to the Grass™"
         session?.begin()
         isScanning = true
     }
@@ -110,7 +110,7 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
                         print("✅ NFC: Blank tag detected, calling completion handler")
                         self.completionHandler?(tagId)
                         self.isScanning = false
-                        session.alertMessage = "Grass activated! ✓"
+                        session.alertMessage = "Grass™ activated! ✓"
                         session.invalidate()
                     }
                 }
@@ -141,7 +141,7 @@ extension NFCManager: NFCNDEFReaderSessionDelegate {
         completionHandler?(lastScannedTag!)
         isScanning = false
         
-        session.alertMessage = "Grass activated! ✓"
+        session.alertMessage = "Grass™ activated! ✓"
         session.invalidate()
     }
 }
