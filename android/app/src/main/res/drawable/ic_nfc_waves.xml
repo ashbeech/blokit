@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SF Symbol: antenna.radiowaves.left.and.right equivalent -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Center antenna/dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,10a2,2 0,1 0,0 4a2,2 0,0 0,0 -4z"/>
+    
+    <!-- Left inner wave -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.5,12a3.5,3.5 0,0 1,1.03 -2.47l-1.06 -1.06a5,5 0,0 0,0 7.06l1.06,-1.06A3.5,3.5 0,0 1,8.5 12z"/>
+    
+    <!-- Left outer wave -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.64,12a6.36,6.36 0,0 1,1.87 -4.49l-1.06,-1.06a7.86,7.86 0,0 0,0 11.1l1.06,-1.06A6.36,6.36 0,0 1,5.64 12z"/>
+    
+    <!-- Right inner wave -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15.5,12a3.5,3.5 0,0 0,-1.03 -2.47l1.06,-1.06a5,5 0,0 1,0 7.06l-1.06,-1.06A3.5,3.5 0,0 0,15.5 12z"/>
+    
+    <!-- Right outer wave -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18.36,12a6.36,6.36 0,0 0,-1.87 -4.49l1.06,-1.06a7.86,7.86 0,0 1,0 11.1l-1.06,-1.06A6.36,6.36 0,0 0,18.36 12z"/>
+</vector>
+

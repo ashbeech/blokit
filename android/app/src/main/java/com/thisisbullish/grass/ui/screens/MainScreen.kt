@@ -14,11 +14,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.thisisbullish.grass.R
 import com.thisisbullish.grass.ui.theme.*
 import com.thisisbullish.grass.viewmodel.GrassUiState
 
@@ -84,9 +86,9 @@ private fun HomeView(
     ) {
         Spacer(modifier = Modifier.height(40.dp))
         
-        // Lock icon
+        // Lock open icon
         Icon(
-            painter = painterResource(id = android.R.drawable.ic_lock_idle_lock),
+            painter = painterResource(id = R.drawable.ic_lock_open),
             contentDescription = null,
             modifier = Modifier.size(60.dp),
             tint = White80
@@ -128,13 +130,13 @@ private fun HomeView(
             shape = RoundedCornerShape(16.dp)
         ) {
             Icon(
-                painter = painterResource(id = android.R.drawable.ic_menu_manage),
+                painter = painterResource(id = R.drawable.ic_apps_badge),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Configure Apps",
+                text = stringResource(R.string.configure_apps),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(8.dp)
             )
@@ -177,17 +179,18 @@ private fun HomeView(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(
-                        painter = painterResource(id = android.R.drawable.ic_menu_share),
+                        painter = painterResource(id = R.drawable.ic_nfc_waves),
                         contentDescription = null,
                         modifier = Modifier.size(40.dp),
                         tint = White
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Tap to Blok",
-                        fontSize = 18.sp,
+                        text = stringResource(R.string.engage_grass),
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        color = White
+                        color = White,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
@@ -207,7 +210,7 @@ private fun HomeView(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Currently: Not Bloking",
+                text = stringResource(R.string.not_touching_grass),
                 color = White80,
                 fontSize = 14.sp
             )
@@ -217,7 +220,7 @@ private fun HomeView(
         
         Text(
             text = if (!uiState.hasConfiguredApps) {
-                "Configure which apps to blok"
+                "Configure which apps to block"
             } else {
                 "${uiState.blockedApps.size} apps selected"
             },
@@ -245,7 +248,7 @@ private fun LockedView(
         
         // Lock icon
         Icon(
-            painter = painterResource(id = android.R.drawable.ic_lock_lock),
+            painter = painterResource(id = R.drawable.ic_lock_closed),
             contentDescription = null,
             modifier = Modifier.size(80.dp),
             tint = White
@@ -254,10 +257,11 @@ private fun LockedView(
         Spacer(modifier = Modifier.height(16.dp))
         
         Text(
-            text = "Bloking",
-            fontSize = 36.sp,
+            text = stringResource(R.string.touching_grass),
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            color = White
+            color = White,
+            textAlign = TextAlign.Center
         )
         
         Spacer(modifier = Modifier.height(24.dp))
@@ -301,23 +305,25 @@ private fun LockedView(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Icon(
-                        painter = painterResource(id = android.R.drawable.ic_menu_share),
+                        painter = painterResource(id = R.drawable.ic_nfc_waves),
                         contentDescription = null,
                         modifier = Modifier.size(40.dp),
                         tint = White80
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Tap to Unblok",
-                        fontSize = 16.sp,
+                        text = stringResource(R.string.deactivate_grass),
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = White80
+                        color = White80,
+                        textAlign = TextAlign.Center
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Place phone to tag",
-                        fontSize = 12.sp,
-                        color = White40
+                        text = stringResource(R.string.place_phone_to_grass),
+                        fontSize = 11.sp,
+                        color = White40,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
@@ -326,4 +332,3 @@ private fun LockedView(
         Spacer(modifier = Modifier.height(60.dp))
     }
 }
-

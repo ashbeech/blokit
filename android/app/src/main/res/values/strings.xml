@@ -10,11 +10,11 @@
     
     <!-- UI Strings -->
     <string name="configure_apps">Configure Apps</string>
-    <string name="tap_to_blok">Tap to Blok</string>
-    <string name="tap_to_unblok">Tap to Unblok</string>
-    <string name="bloking">Bloking</string>
-    <string name="not_bloking">Currently: Not Bloking</string>
-    <string name="place_phone_to_tag">Place phone to tag</string>
+    <string name="engage_grass">Engage the Grass™</string>
+    <string name="deactivate_grass">Tap to Deactivate the Grass™</string>
+    <string name="touching_grass">Touching the Grass™</string>
+    <string name="not_touching_grass">Currently: Not Touching Grass™</string>
+    <string name="place_phone_to_grass">Place phone to the Grass™</string>
     <string name="grant_access">Grant Access</string>
     
     <!-- Permissions -->
@@ -25,11 +25,11 @@
     
     <!-- Blocking Overlay -->
     <string name="app_blocked_title">App Blocked</string>
-    <string name="app_blocked_message">This app is blocked during your focus session.\n\nTap your NFC tag to unlock.</string>
+    <string name="app_blocked_message">This app is blocked while you\'re Touching the Grass™.\n\nTap your NFC tag to deactivate.</string>
     <string name="focus_time">Focus Time</string>
     
     <!-- Notifications -->
-    <string name="blocking_active">Grass is blocking distracting apps</string>
+    <string name="blocking_active">You\'re Touching the Grass™</string>
     <string name="notification_channel_name">Focus Session</string>
     <string name="notification_channel_description">Shows when Grass is actively blocking apps</string>
 </resources>

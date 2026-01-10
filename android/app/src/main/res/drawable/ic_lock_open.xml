@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SF Symbol: lock.open.fill equivalent -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Lock shackle (open) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,10V8a4,4 0,0 1,7.83 -1.17l1.93,-0.52A6,6 0,0 0,6 8v2H5a2,2 0,0 0,-2 2v8a2,2 0,0 0,2 2h14a2,2 0,0 0,2 -2v-8a2,2 0,0 0,-2 -2H8z"/>
+    
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,17a2,2 0,1 0,0 -4a2,2 0,0 0,0 4z"/>
+</vector>
+

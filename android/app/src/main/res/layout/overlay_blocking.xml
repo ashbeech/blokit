@@ -13,20 +13,20 @@
 
         <!-- Lock Icon -->
         <ImageView
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:src="@android:drawable/ic_lock_lock"
-            android:tint="@color/white"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_lock_closed"
             android:contentDescription="@string/app_blocked_title" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="@string/bloking"
+            android:text="@string/touching_grass"
             android:textColor="@color/white"
-            android:textSize="36sp"
-            android:textStyle="bold" />
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textAlignment="center" />
 
         <!-- Timer -->
         <TextView
@@ -50,31 +50,33 @@
             android:layout_height="180dp"
             android:background="@drawable/circle_outline"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:src="@android:drawable/ic_menu_share"
-                android:tint="@color/white_80"
-                android:contentDescription="@string/tap_to_unblok" />
+                android:src="@drawable/ic_nfc_waves"
+                android:contentDescription="@string/deactivate_grass" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/tap_to_unblok"
+                android:layout_marginTop="12dp"
+                android:text="@string/deactivate_grass"
                 android:textColor="@color/white_80"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textAlignment="center" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/place_phone_to_tag"
+                android:text="@string/place_phone_to_grass"
                 android:textColor="@color/white_40"
-                android:textSize="12sp" />
+                android:textSize="11sp"
+                android:textAlignment="center" />
 
         </LinearLayout>
 
@@ -85,4 +87,3 @@
     </LinearLayout>
 
 </FrameLayout>
-
