@@ -8,7 +8,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -20,6 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import com.thisisbullish.grass.nfc.NFCManager
 import com.thisisbullish.grass.ui.screens.AppSelectionScreen
 import com.thisisbullish.grass.ui.screens.MainScreen
+import com.thisisbullish.grass.ui.screens.NfcScanDialog
 import com.thisisbullish.grass.ui.screens.PermissionsScreen
 import com.thisisbullish.grass.ui.theme.GrassTheme
 import com.thisisbullish.grass.viewmodel.GrassViewModel
@@ -35,22 +35,36 @@ class MainActivity : ComponentActivity() {
         
         nfcManager = NFCManager(this)
         
-        // Check NFC availability
-        if (!nfcManager.isNfcAvailable) {
-            Toast.makeText(this, "NFC not available on this device", Toast.LENGTH_LONG).show()
-        } else if (!nfcManager.isNfcEnabled) {
-            Toast.makeText(this, "Please enable NFC in settings", Toast.LENGTH_LONG).show()
-        }
-        
         setContent {
             GrassTheme {
                 val viewModel: GrassViewModel = viewModel()
                 grassViewModel = viewModel
                 
-                // Set NFC callback
+                // Set NFC availability
                 LaunchedEffect(Unit) {
+                    viewModel.setNfcAvailable(nfcManager.isNfcAvailable && nfcManager.isNfcEnabled)
+                    
+                    // Set NFC callback
                     nfcManager.setOnTagScannedListener { tagId ->
                         viewModel.onNfcTagScanned(tagId)
+                        Toast.makeText(this@MainActivity, "NFC tag detected!", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                
+                // Show NFC not available warning
+                LaunchedEffect(Unit) {
+                    if (!nfcManager.isNfcAvailable) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "NFC not available - using button tap instead",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } else if (!nfcManager.isNfcEnabled) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Please enable NFC in settings",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
                 }
                 
@@ -71,6 +85,13 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 
+                // NFC Scan Dialog (mimics iOS NFC scan session)
+                NfcScanDialog(
+                    isVisible = uiState.isWaitingForNfc,
+                    isBlocking = uiState.isBlocking,
+                    onDismiss = { viewModel.cancelNfcScan() }
+                )
+                
                 NavHost(
                     navController = navController,
                     startDestination = "main"
@@ -78,7 +99,7 @@ class MainActivity : ComponentActivity() {
                     composable("main") {
                         MainScreen(
                             uiState = uiState,
-                            onToggle = { viewModel.toggle() },
+                            onToggle = { viewModel.requestNfcScan() },  // Now requests NFC scan first
                             onConfigureApps = { navController.navigate("apps") },
                             onSetupPermissions = { navController.navigate("permissions") },
                             modifier = Modifier.fillMaxSize()
@@ -120,6 +141,9 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         nfcManager.enableForegroundDispatch()
         grassViewModel?.checkPermissions()
+        
+        // Update NFC availability in case it changed
+        grassViewModel?.setNfcAvailable(nfcManager.isNfcAvailable && nfcManager.isNfcEnabled)
     }
     
     override fun onPause() {
@@ -134,9 +158,7 @@ class MainActivity : ComponentActivity() {
     
     private fun handleIntent(intent: Intent) {
         if (nfcManager.handleIntent(intent)) {
-            // NFC tag was handled - the callback will trigger toggle
-            Toast.makeText(this, "NFC tag detected!", Toast.LENGTH_SHORT).show()
+            // NFC tag was handled - the callback will trigger the scan completion
         }
     }
 }
-

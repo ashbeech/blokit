@@ -139,3 +139,4 @@ class NFCManager(private val activity: Activity) {
     }
 }
 
+

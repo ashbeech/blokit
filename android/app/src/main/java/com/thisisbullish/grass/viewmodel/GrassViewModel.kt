@@ -37,7 +37,9 @@ data class GrassUiState(
     val isDeviceAdminEnabled: Boolean = false,
     val strictModeEnabled: Boolean = false,
     val installedApps: List<AppInfo> = emptyList(),
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val isWaitingForNfc: Boolean = false,  // NEW: Shows NFC scan dialog
+    val isNfcAvailable: Boolean = true
 )
 
 class GrassViewModel(application: Application) : AndroidViewModel(application) {
@@ -123,6 +125,10 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     
+    fun setNfcAvailable(available: Boolean) {
+        _uiState.update { it.copy(isNfcAvailable = available) }
+    }
+    
     private fun loadInstalledApps(): List<AppInfo> {
         val blockedApps = _uiState.value.blockedApps
         
@@ -177,26 +183,60 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     
-    fun startBlocking() {
+    /**
+     * Called when user taps the main action button.
+     * Shows NFC scan dialog and waits for tag.
+     */
+    fun requestNfcScan() {
+        // Check permissions first
+        if (!_uiState.value.hasAccessibilityPermission) {
+            _uiState.update { it.copy(errorMessage = "Accessibility permission required") }
+            return
+        }
+        if (!_uiState.value.hasOverlayPermission) {
+            _uiState.update { it.copy(errorMessage = "Overlay permission required") }
+            return
+        }
+        if (!_uiState.value.isBlocking && !_uiState.value.hasConfiguredApps) {
+            _uiState.update { it.copy(errorMessage = "Please configure apps to block first") }
+            return
+        }
+        
+        // If NFC is not available (emulator), just toggle directly
+        if (!_uiState.value.isNfcAvailable) {
+            toggle()
+            return
+        }
+        
+        // Show NFC waiting dialog
+        _uiState.update { it.copy(isWaitingForNfc = true) }
+    }
+    
+    /**
+     * Called when user cancels NFC scan dialog.
+     */
+    fun cancelNfcScan() {
+        _uiState.update { it.copy(isWaitingForNfc = false) }
+    }
+    
+    /**
+     * Called when NFC tag is actually scanned.
+     */
+    fun onNfcTagScanned(tagId: String) {
+        // Dismiss the waiting dialog
+        _uiState.update { it.copy(isWaitingForNfc = false) }
+        
+        // Perform the toggle
+        toggle()
+    }
+    
+    private fun startBlocking() {
         viewModelScope.launch {
-            if (!_uiState.value.hasAccessibilityPermission) {
-                _uiState.update { it.copy(errorMessage = "Accessibility permission required") }
-                return@launch
-            }
-            if (!_uiState.value.hasOverlayPermission) {
-                _uiState.update { it.copy(errorMessage = "Overlay permission required") }
-                return@launch
-            }
-            if (!_uiState.value.hasConfiguredApps) {
-                _uiState.update { it.copy(errorMessage = "Please configure apps to block first") }
-                return@launch
-            }
-            
             storageManager.setBlocking(true)
         }
     }
     
-    fun stopBlocking() {
+    private fun stopBlocking() {
         viewModelScope.launch {
             storageManager.endSession()
             
@@ -212,16 +252,12 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     
-    fun toggle() {
+    private fun toggle() {
         if (_uiState.value.isBlocking) {
             stopBlocking()
         } else {
             startBlocking()
         }
-    }
-    
-    fun onNfcTagScanned(tagId: String) {
-        toggle()
     }
     
     fun setStrictMode(enabled: Boolean) {
@@ -260,4 +296,3 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 }
-

@@ -8,3 +8,4 @@
     android:notificationTimeout="100"
     android:settingsActivity="com.thisisbullish.grass.MainActivity" />
 
+

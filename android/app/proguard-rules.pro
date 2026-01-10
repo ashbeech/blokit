@@ -11,3 +11,4 @@
 # Keep device admin receiver
 -keep class * extends android.app.admin.DeviceAdminReceiver
 
+
