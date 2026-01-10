@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grass</string>
+    
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">Grass monitors which apps are opened to enforce your focus session. When a blocked app is detected, Grass displays a blocking overlay to help you stay focused.\n\nThis service only activates when you start a focus session using NFC or the in-app button.</string>
+    
+    <!-- Device Admin -->
+    <string name="device_admin_description">Enable Strict Mode to prevent Grass from being uninstalled during focus sessions. This helps maintain your commitment to staying focused.</string>
+    
+    <!-- UI Strings -->
+    <string name="configure_apps">Configure Apps</string>
+    <string name="tap_to_blok">Tap to Blok</string>
+    <string name="tap_to_unblok">Tap to Unblok</string>
+    <string name="bloking">Bloking</string>
+    <string name="not_bloking">Currently: Not Bloking</string>
+    <string name="place_phone_to_tag">Place phone to tag</string>
+    <string name="grant_access">Grant Access</string>
+    
+    <!-- Permissions -->
+    <string name="accessibility_permission_title">Accessibility Permission Required</string>
+    <string name="accessibility_permission_message">Grass needs Accessibility permission to detect when blocked apps are opened and show a blocking overlay.</string>
+    <string name="overlay_permission_title">Overlay Permission Required</string>
+    <string name="overlay_permission_message">Grass needs permission to display over other apps to show the blocking screen.</string>
+    
+    <!-- Blocking Overlay -->
+    <string name="app_blocked_title">App Blocked</string>
+    <string name="app_blocked_message">This app is blocked during your focus session.\n\nTap your NFC tag to unlock.</string>
+    <string name="focus_time">Focus Time</string>
+    
+    <!-- Notifications -->
+    <string name="blocking_active">Grass is blocking distracting apps</string>
+    <string name="notification_channel_name">Focus Session</string>
+    <string name="notification_channel_description">Shows when Grass is actively blocking apps</string>
+</resources>
+
