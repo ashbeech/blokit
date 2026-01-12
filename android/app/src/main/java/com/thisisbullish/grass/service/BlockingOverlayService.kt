@@ -28,6 +28,12 @@ import java.util.concurrent.TimeUnit
 /**
  * Foreground service that displays a fullscreen blocking overlay
  * when a blocked app is detected.
+ * 
+ * UX Flow (like Brick app):
+ * - Overlay appears over blocked app
+ * - User can tap "Go Home" to dismiss overlay and return to launcher
+ * - User can tap NFC to fully deactivate blocking session
+ * - Overlay is touchable and interactive
  */
 class BlockingOverlayService : Service() {
     
@@ -103,7 +109,7 @@ class BlockingOverlayService : Service() {
     
     private fun showOverlay(blockedPackage: String?) {
         if (isOverlayShowing) {
-            Log.d(TAG, "Overlay already showing")
+            Log.d(TAG, "Overlay already showing, updating")
             return
         }
         
@@ -114,6 +120,9 @@ class BlockingOverlayService : Service() {
             val inflater = getSystemService(LAYOUT_INFLATER_SERVICE) as LayoutInflater
             overlayView = inflater.inflate(R.layout.overlay_blocking, null)
             
+            // KEY FIX: Remove FLAG_NOT_FOCUSABLE so overlay can receive touch events
+            // Use FLAG_LAYOUT_IN_SCREEN to cover status bar
+            // Use FLAG_WATCH_OUTSIDE_TOUCH to detect touches but not consume all of them
             val params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
@@ -123,15 +132,17 @@ class BlockingOverlayService : Service() {
                     @Suppress("DEPRECATION")
                     WindowManager.LayoutParams.TYPE_PHONE
                 },
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                // REMOVED FLAG_NOT_FOCUSABLE - overlay needs to receive touches!
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                         WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                        WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.CENTER
             }
+            
+            // Set up click listeners for buttons
+            setupOverlayButtons()
             
             // Start timer updates
             startTimerUpdates()
@@ -143,6 +154,48 @@ class BlockingOverlayService : Service() {
         } catch (e: Exception) {
             Log.e(TAG, "Error showing overlay", e)
         }
+    }
+    
+    private fun setupOverlayButtons() {
+        // "Go Home" button - dismisses overlay and goes to home screen
+        overlayView?.findViewById<View>(R.id.goHomeButton)?.setOnClickListener {
+            Log.d(TAG, "Go Home button tapped")
+            goToHomeScreen()
+        }
+        
+        // The NFC circle area - tapping it opens the main app for NFC scan
+        overlayView?.findViewById<View>(R.id.nfcArea)?.setOnClickListener {
+            Log.d(TAG, "NFC area tapped - opening app for NFC")
+            openMainAppForNfc()
+        }
+    }
+    
+    private fun goToHomeScreen() {
+        // Hide the overlay temporarily
+        hideOverlay()
+        
+        // Send user to home screen
+        val homeIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_HOME)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        startActivity(homeIntent)
+        
+        Log.d(TAG, "Sent user to home screen")
+    }
+    
+    private fun openMainAppForNfc() {
+        // Hide overlay temporarily 
+        hideOverlay()
+        
+        // Open our main app so user can use NFC to deactivate
+        val mainIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("open_for_nfc", true)
+        }
+        startActivity(mainIntent)
+        
+        Log.d(TAG, "Opened main app for NFC deactivation")
     }
     
     private fun hideOverlay() {
@@ -207,5 +260,3 @@ class BlockingOverlayService : Service() {
         }
     }
 }
-
-

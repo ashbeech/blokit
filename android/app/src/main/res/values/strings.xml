@@ -38,5 +38,12 @@
     <string name="hold_near_grass_activate">Hold your phone near the Grass™ to activate</string>
     <string name="hold_near_grass_deactivate">Hold your phone near the Grass™ to deactivate</string>
     <string name="cancel">Cancel</string>
+    
+    <!-- Blocking Overlay -->
+    <string name="go_home">Go Home</string>
+    <string name="go_home_hint">Return to home screen</string>
+    <string name="or_to_end_session">— or to end your session —</string>
+    <string name="use_nfc_tag">Use NFC Tag</string>
+    <string name="to_end_session">to end session</string>
 </resources>
 
