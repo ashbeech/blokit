@@ -30,6 +30,16 @@
             android:textStyle="bold"
             android:textAlignment="center" />
 
+        <TextView
+            android:id="@+id/blockedAppText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/app_blocked_title"
+            android:textColor="@color/white_60"
+            android:textSize="14sp"
+            android:textAlignment="center" />
+
         <!-- Timer -->
         <TextView
             android:id="@+id/timerText"

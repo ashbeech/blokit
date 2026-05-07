@@ -84,6 +84,17 @@ class StorageManager(private val context: Context) {
         return context.dataStore.data.first()[HAS_CONFIGURED_KEY] ?: false
     }
     
+    /**
+     * Clears blocking state without recording stats — used to discard
+     * sessions that were never valid (e.g. restored from Auto Backup).
+     */
+    suspend fun resetSession() {
+        context.dataStore.edit { preferences ->
+            preferences[IS_BLOCKING_KEY] = false
+            preferences.remove(SESSION_START_TIME_KEY)
+        }
+    }
+    
     // Statistics
     suspend fun endSession() {
         val startTime = getSessionStartTime() ?: return

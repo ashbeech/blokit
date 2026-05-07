@@ -85,11 +85,13 @@ fastlane/README.md
 # Code Injection
 iOSInjectionProject/
 
-# Certificates and Provisioning Profiles
+# Certificates, Provisioning Profiles, and Keystores
 *.mobileprovision
 *.p12
 *.cer
 *.certSigningRequest
+*.jks
+*.keystore
 
 # AppCode
 .idea/

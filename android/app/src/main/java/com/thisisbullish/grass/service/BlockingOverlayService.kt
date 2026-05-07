@@ -141,6 +141,18 @@ class BlockingOverlayService : Service() {
                 gravity = Gravity.CENTER
             }
             
+            // Show which app was blocked
+            if (blockedPackage != null) {
+                val appLabel = try {
+                    val appInfo = packageManager.getApplicationInfo(blockedPackage, 0)
+                    packageManager.getApplicationLabel(appInfo).toString()
+                } catch (_: Exception) {
+                    blockedPackage
+                }
+                overlayView?.findViewById<TextView>(R.id.blockedAppText)?.text =
+                    "$appLabel is blocked during this session"
+            }
+            
             // Set up click listeners for buttons
             setupOverlayButtons()
             
@@ -226,11 +238,12 @@ class BlockingOverlayService : Service() {
     
     private suspend fun updateTimer() {
         val startTime = storageManager.getSessionStartTime() ?: return
-        val elapsed = System.currentTimeMillis() - startTime
-        
-        val hours = TimeUnit.MILLISECONDS.toHours(elapsed)
-        val minutes = TimeUnit.MILLISECONDS.toMinutes(elapsed) % 60
-        val seconds = TimeUnit.MILLISECONDS.toSeconds(elapsed) % 60
+        val elapsed = (System.currentTimeMillis() - startTime).coerceAtLeast(0)
+        val totalSeconds = TimeUnit.MILLISECONDS.toSeconds(elapsed)
+            .coerceAtMost(359999) // cap at 99:59:59
+        val hours = totalSeconds / 3600
+        val minutes = (totalSeconds % 3600) / 60
+        val seconds = totalSeconds % 60
         
         val timeString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
         

@@ -1,5 +1,6 @@
 package com.thisisbullish.grass.viewmodel
 
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Application
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
@@ -10,6 +11,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.thisisbullish.grass.data.StorageManager
@@ -59,9 +61,36 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
     
     private fun loadInitialState() {
         viewModelScope.launch {
+            sanitizeRestoredSession()
             val installedApps = loadInstalledApps()
             _uiState.update { it.copy(installedApps = installedApps) }
             checkPermissions()
+        }
+    }
+    
+    /**
+     * Detects sessions that were restored from Android Auto Backup (or are
+     * otherwise stale) and ends them before the UI observes the state.
+     *
+     * A session is considered invalid when any of:
+     *   - isBlocking is true but there is no sessionStartTime
+     *   - sessionStartTime is in the future
+     *   - the session has been running for more than 24 hours
+     */
+    private suspend fun sanitizeRestoredSession() {
+        val isBlocking = storageManager.isBlocking()
+        if (!isBlocking) return
+
+        val startTime = storageManager.getSessionStartTime()
+        val now = System.currentTimeMillis()
+        val maxSessionMs = TimeUnit.HOURS.toMillis(24)
+
+        val isStale = startTime == null
+                || startTime > now
+                || (now - startTime) > maxSessionMs
+
+        if (isStale) {
+            storageManager.resetSession()
         }
     }
     
@@ -95,10 +124,12 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
             while (true) {
                 val startTime = _uiState.value.sessionStartTime
                 if (startTime != null && _uiState.value.isBlocking) {
-                    val elapsed = System.currentTimeMillis() - startTime
-                    val hours = TimeUnit.MILLISECONDS.toHours(elapsed)
-                    val minutes = TimeUnit.MILLISECONDS.toMinutes(elapsed) % 60
-                    val seconds = TimeUnit.MILLISECONDS.toSeconds(elapsed) % 60
+                    val elapsed = (System.currentTimeMillis() - startTime).coerceAtLeast(0)
+                    val totalSeconds = TimeUnit.MILLISECONDS.toSeconds(elapsed)
+                        .coerceAtMost(359999) // cap at 99:59:59
+                    val hours = totalSeconds / 3600
+                    val minutes = (totalSeconds % 3600) / 60
+                    val seconds = totalSeconds % 60
                     val timeString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
                     _uiState.update { it.copy(elapsedTime = timeString) }
                 }
@@ -110,7 +141,7 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
     fun checkPermissions() {
         val context = getApplication<Application>()
         
-        val hasAccessibility = GrassAccessibilityService.isServiceEnabled()
+        val hasAccessibility = isAccessibilityServiceEnabled(context)
         val hasOverlay = Settings.canDrawOverlays(context)
         val isDeviceAdmin = devicePolicyManager.isAdminActive(
             GrassDeviceAdminReceiver.getComponentName(context)
@@ -122,6 +153,19 @@ class GrassViewModel(application: Application) : AndroidViewModel(application) {
                 hasOverlayPermission = hasOverlay,
                 isDeviceAdminEnabled = isDeviceAdmin
             )
+        }
+    }
+    
+    private fun isAccessibilityServiceEnabled(context: Context): Boolean {
+        val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
+        val enabledServices = am.getEnabledAccessibilityServiceList(
+            AccessibilityServiceInfo.FEEDBACK_ALL_MASK
+        )
+        val grassComponent = ComponentName(context, GrassAccessibilityService::class.java)
+        return enabledServices.any { info ->
+            info.resolveInfo?.serviceInfo?.let {
+                ComponentName(it.packageName, it.name) == grassComponent
+            } == true
         }
     }
     

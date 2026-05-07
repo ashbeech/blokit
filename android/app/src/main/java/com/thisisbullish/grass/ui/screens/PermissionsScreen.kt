@@ -2,7 +2,9 @@ package com.thisisbullish.grass.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
@@ -65,6 +67,7 @@ fun PermissionsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -102,7 +105,7 @@ fun PermissionsScreen(
                     onClick = onDeviceAdminClick
                 )
                 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.height(24.dp))
                 
                 if (uiState.hasAccessibilityPermission && uiState.hasOverlayPermission) {
                     Text(
@@ -152,7 +155,8 @@ private fun PermissionCard(
                     text = title,
                     color = White,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
+                    fontSize = 16.sp,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 if (isRequired) {
                     Spacer(modifier = Modifier.width(8.dp))
@@ -160,6 +164,7 @@ private fun PermissionCard(
                         text = "Required",
                         color = StatusOrange,
                         fontSize = 10.sp,
+                        maxLines = 1,
                         modifier = Modifier
                             .clip(RoundedCornerShape(4.dp))
                             .background(StatusOrange.copy(alpha = 0.2f))

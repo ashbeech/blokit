@@ -21,6 +21,9 @@
     <color name="white_20">#33FFFFFF</color>
     <color name="white_10">#1AFFFFFF</color>
     
+    <!-- Launcher adaptive icon (edges visible under masks) -->
+    <color name="ic_launcher_background">#0f2918</color>
+
     <!-- Status colors -->
     <color name="status_green">#4CAF50</color>
     <color name="status_red">#F44336</color>

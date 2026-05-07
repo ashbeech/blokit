@@ -29,7 +29,7 @@
     <string name="focus_time">Focus Time</string>
     
     <!-- Notifications -->
-    <string name="blocking_active">You\'re Touching the Grass™</string>
+    <string name="blocking_active">Focus session active — blocking selected apps</string>
     <string name="notification_channel_name">Focus Session</string>
     <string name="notification_channel_description">Shows when Grass is actively blocking apps</string>
     

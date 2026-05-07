@@ -17,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.thisisbullish.grass.nfc.NFCManager
+import com.thisisbullish.grass.ui.screens.AccessibilityDisclosureDialog
 import com.thisisbullish.grass.ui.screens.AppSelectionScreen
 import com.thisisbullish.grass.ui.screens.MainScreen
 import com.thisisbullish.grass.ui.screens.NfcScanDialog
@@ -70,6 +71,7 @@ class MainActivity : ComponentActivity() {
                 
                 val uiState by viewModel.uiState.collectAsState()
                 val navController = rememberNavController()
+                var showAccessibilityDisclosure by remember { mutableStateOf(false) }
                 
                 // Error dialog
                 uiState.errorMessage?.let { error ->
@@ -81,6 +83,19 @@ class MainActivity : ComponentActivity() {
                             TextButton(onClick = { viewModel.clearError() }) {
                                 Text("OK")
                             }
+                        }
+                    )
+                }
+                
+                // Accessibility prominent disclosure dialog
+                if (showAccessibilityDisclosure) {
+                    AccessibilityDisclosureDialog(
+                        onAgree = {
+                            showAccessibilityDisclosure = false
+                            startActivity(viewModel.getAccessibilitySettingsIntent())
+                        },
+                        onDecline = {
+                            showAccessibilityDisclosure = false
                         }
                     )
                 }
@@ -99,7 +114,7 @@ class MainActivity : ComponentActivity() {
                     composable("main") {
                         MainScreen(
                             uiState = uiState,
-                            onToggle = { viewModel.requestNfcScan() },  // Now requests NFC scan first
+                            onToggle = { viewModel.requestNfcScan() },
                             onConfigureApps = { navController.navigate("apps") },
                             onSetupPermissions = { navController.navigate("permissions") },
                             modifier = Modifier.fillMaxSize()
@@ -118,7 +133,7 @@ class MainActivity : ComponentActivity() {
                         PermissionsScreen(
                             uiState = uiState,
                             onAccessibilityClick = {
-                                startActivity(viewModel.getAccessibilitySettingsIntent())
+                                showAccessibilityDisclosure = true
                             },
                             onOverlayClick = {
                                 startActivity(viewModel.getOverlaySettingsIntent())
